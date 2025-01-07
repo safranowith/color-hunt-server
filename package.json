@@ -5,12 +5,15 @@
   "main": "index.js",
   "scripts": {
     "test": "jest",
-    "test : coverage":"npm run test -- --coverage"
+    "test : coverage": "npm run test -- --coverage"
   },
   "repository": {
     "type": "git",
     "url": "תכנות ו תשפה\\קבוצה ו-1\\שבי שפרנוביץ\\js\\color-hun\\server"
   },
   "author": "shevi",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
 }
