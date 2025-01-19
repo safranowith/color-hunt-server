@@ -4,8 +4,7 @@ const path = require('path')
 const { DATA_BASE_PATH = 'C:/temp-db' } = process.env
 function readAll(model) {
     try {
-
-
+        
         const filePath = path.join(DATA_BASE_PATH, `${model}.json`)
         if (fs.existsSync(filePath)) {
             const data = fs.readFileSync(filePath)
@@ -17,10 +16,6 @@ function readAll(model) {
                 throw Error('db corrupt')
             }
         }
-
-
-
-
         return []
     }
     catch (error) {
