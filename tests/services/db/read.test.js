@@ -31,7 +31,7 @@ describe('READ ALL', () => {
     describe('ERRORS', () => {
         it("should throw error when the data is not an array", () => {
            
-            fs.readFileSync.mockReturnValue(JSON.stringify('fdstyojhiukt'))
+            fs.readFileSync.mockReturnValue(JSON.stringify(['hf','hyf','yyy']))
             fs.existsSync.mockReturnValue(true)
             expect(()=>{ readAll(model)}).toThrow('db corrupt')
            
