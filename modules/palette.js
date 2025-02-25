@@ -55,21 +55,22 @@ if(color.length !== 4){
    if(!validColorType){
       throw TypeError('not all colors  are from the correct type(string or array with numbers')
     } 
-      const validcolors=color.every(cl=>typeof cl ==='string'? isHEXColor(cl):isRGBColor(cl))
+    const validcolors=color.every(cl=>typeof cl ==='string'? isHEXColor(cl):isRGBColor(cl))
     if(!validcolors){
-        throw Error('the colors are not from real colors')
-        const id=colors.reduce((id,cl)=>id+typeof cl ==='string' ? cl:convertRGBtoHEX(cl), '')
-        const exist=getByCondition(model.name,{id})[0]
-        if(!exist){
+        throw Error('the colors are not from real colors')}
+    const id=colors.reduce((id,cl)=>id+typeof cl ==='string' ? cl:convertRGBtoHEX(cl), '')
+    const exist=getByCondition(model.name,{id})[0]
+    if(!exist){
             pallete.id=id
             addOne(model.name,pallete)
             return palette
-        }
+    }
+    return false
     }
         
     
-  }
-}
+  
 
-}
+
+
 module.exports={createPalette}
