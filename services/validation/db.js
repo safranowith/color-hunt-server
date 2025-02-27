@@ -9,6 +9,10 @@
 // dataContainsValue([{ id: '123' }, { id: '1' }], '123', 'id')
 function dataContainsValue(data, value, prop) {
 
+    if(!data||!(Array.isArray(data))){
+        throw new Error("data must be an array");
+        
+    }
     if (value === undefined)
         return false
  

@@ -35,7 +35,7 @@ function requireFieldsValidation(obj,model,status=modelState.INSERT){
     throw TypeError('status must be a string')
    }
    if(!(Object.values(modelState).includes(status))){
-    throw TypeError('status must be one of the exiting options')
+    throw TypeError('status must be one of the existing options ')
    }
    
    const key = Object.keys(obj)
@@ -71,21 +71,38 @@ function requireTypeValidation(obj,model){
     }
 
     if (!Array.isArray(model.fields) || !model.fields.every(n => n.name))
-        throw TypeError('model.fileds filed has to  be an array of object whis name attribute')
+        throw TypeError('model.fields field has to  be an array of object with name attribute')
+    
+    const typeOfValiditions = model.fields.filter(({ type }) => typeof type === 'string')
+    const functionValidations = model.fields.filter(({ type }) => type instanceof Function)
 
-    const keys = Object.keys(obj)
+    const typeErrors = typeOfValiditions.filter(({ name, type }) => obj[name] && typeof obj[name] !== type)
+    const functionErrors = functionValidations.filter(({ name, type }) => obj[name] && type(obj[name]) === false)
+    const response = [...typeErrors, ...functionErrors].map(({ name }) => name)
+    return response.length ? response : true
+}
+
+    // const keys = Object.keys(obj)
+    // const objVal = Object.values(obj)
+    //     if (obj.every(o=>model.fields[o.key])) {
+    //         console.log('ok');
+    //         return true;
+    //    }
+    //    else {
+    //        console.log("not ok");
+    //        return false;
     // console.log(obj["id"]);
-    console.log(keys)
-    console.log(modelTest.fields["name"]);
+    // console.log(keys)
+    // console.log(modelTest.fields["name"]);
 
 
     // console.log(obj.every(o => (modelTest.fields["name"].includes(o) && (typeof obj[o.name] == o.type),
     //  console.log(obj[o.name],o.type,keys.includes(o.name),typeof obj[o.name],typeof obj[o.name] === o.type))));
 
-    console.log(modelTest.fields.every(o => (keys.includes(o.name) && (typeof obj[o.name] == o.type),
-        console.log(obj[o.name], o.type, keys.includes(o.name), typeof obj[o.name], typeof obj[o.name] === o.type))));
+    // console.log(modelTest.fields.every(o => (keys.includes(o.name) && (typeof obj[o.name] == o.type),
+    // console.log(obj[o.name], o.type, keys.includes(o.name), typeof obj[o.name], typeof obj[o.name] === o.type))));
     // modelTest.fields.every(o => (keys.includes(o.name) && (typeof obj["o.name"] === o.type)), console.log(obj["o.name"]))
-}
+
 module.exports={
     modelState,
     requireFieldsValidation,

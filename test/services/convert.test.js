@@ -10,3 +10,4 @@ describe('CONVERT RGB TO HEX',()=>{
         expect(hex).toEqual('#0C050B')
     })
 })
+// this page is run o.k
