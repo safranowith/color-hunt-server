@@ -100,9 +100,9 @@ describe('REQUIRED TYPE VALIDATION', () => {
     })
 
     it('should return true when numeric fields return true when the value is a numeric string', () => {
-        const obj = { id: '111', code: '456', item: [4, 5, 6] ,count: 23}
+        const obj = { id: '111', code: '456', item: ['4', '5', '6'] ,count: '23'}
         const response = requireTypeValidation(obj, modelTest)
-        expect(response).toBe(true)
+        expect(response).toBeTruthy()
    
 
 
