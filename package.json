@@ -4,21 +4,27 @@
   "description": "the server of the color hunt project",
   "main": "index.js",
   "scripts": {
-    "start":"node server",
+    "start": "node server",
+    "dev": "nodemon server",
     "test": "jest",
-    "test : coverage":"npm run test -- --coverage"
+    "test : coverage": "npm run test -- --coverage"
   },
   "repository": {
     "type": "git",
     "url": "תכנות ו תשפה\\קבוצה ו-1\\שבי שפרנוביץ\\js\\color-hun\\server"
   },
-  "dependencies":{
-       "dotenv":"^16.4.7",
-       "express":"^4.21.1" 
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1"
   },
-  "devdependencies":{
-    "jest":"^29.7.0"
+  "devdependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.9"
   },
   "author": "shevi",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "nodeman": "^1.1.2",
+    "nodemon": "^3.1.9"
+  }
 }
