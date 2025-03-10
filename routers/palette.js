@@ -1,4 +1,5 @@
 const express=require('express')
+const { createPalette } = require('../modules/palette')
 const router=express.Router()
 
 router.get('/all',(reg,res)=>{
@@ -7,8 +8,15 @@ router.get('/all',(reg,res)=>{
 })
 
 router.post('/create',express.json(),(reg,res)=>{
+    try{
     // console.log(reg.body)
     const {colors}=reg.body
-    res.status(201).json({colors,id:1})
+    const create=createPalette({colors,userName:'develop'})
+    res.status(201).json({create})}
+
+    catch(error){
+        console.log(error)
+        res.status(500).send(error.message)
+    }
 })
 module.exports=router
