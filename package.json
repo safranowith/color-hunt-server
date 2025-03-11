@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "dotenv": "^16.4.7",
-    "express": "^4.21.1"
+    "express": "^4.21.1",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.9"
   },
   "devdependencies": {
     "jest": "^29.7.0"
