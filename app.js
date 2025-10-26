@@ -13,7 +13,7 @@ app.use('/palette',paletteRouter)
 app.use('/*',(reg,res,next)=>{
     if(!res.headersSent){
     res.locals['response-content']=`${reg.baseUrl} not found`
-    res.status(404).send(`${reg.baseUrl} not found 🐈`)
+    res.status(404).send(`${reg.baseUrl} not found`)
     }
     next()
 }) 
