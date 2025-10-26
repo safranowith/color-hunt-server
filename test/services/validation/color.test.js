@@ -1,4 +1,4 @@
-"const {isHEXColor,isRGBColor}= require('../../../services/validation/color')
+const {isHEXColor,isRGBColor}= require('../../../services/validation/color')
 
 describe ('IS RGB COLOR',()=>{
     it ('should return true when the function gets an array with 3 numbers between 0 and 255',()=>{

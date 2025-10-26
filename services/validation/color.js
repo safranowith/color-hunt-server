@@ -1,4 +1,3 @@
-// בס"ד
 
 function isRGBColor(color){
    if (!Array.isArray(color)) {
